@@ -10,10 +10,10 @@ try:
 except ImportError:
     genai = None
 
-st.set_page_config(page_title="Corporate RAG Analyzer", page_icon="🔍", layout="wide")
+st.set_page_config(page_title="Corporate RAG Analyzer", page_icon="", layout="wide")
 ui_theme.inject_theme()
 
-ui_theme.gradient_header("🔍 Enterprise SEC Intelligence Engine", "Multi-Document RAG with FastAPI Microservice Backend")
+ui_theme.gradient_header(" Enterprise SEC Intelligence Engine", "Multi-Document RAG with FastAPI Microservice Backend")
 
 if not st.session_state.get("authenticated", False):
     ui_theme.glass_panel("Authentication Required")
@@ -40,7 +40,7 @@ def retrieve_chunks(query, selected_companies, top_k=3):
             return response.json().get("chunks", [])
         return []
     except requests.exceptions.ConnectionError:
-        st.error("❌ RAG Backend Offline. Start with: `python -m uvicorn api.main:app --port 9002` in the SEC_Filings_RAG_Analyzer folder.")
+        st.error(" RAG Backend Offline. Start with: `python -m uvicorn api.main:app --port 9002` in the SEC_Filings_RAG_Analyzer folder.")
         return []
     except Exception as e:
         st.error(f"Backend API Error: {str(e)}")
@@ -75,9 +75,9 @@ def format_dossier(messages):
             dossier += "\n"
         if "is_safe" in msg:
             if msg["is_safe"]:
-                dossier += "**Audit Status:** ✓ PASSED\n\n"
+                dossier += "**Audit Status:**  PASSED\n\n"
             else:
-                dossier += f"**Audit Status:** ⚠ FAILED (Unverified figures: {', '.join(msg.get('fake_numbers', []))})\n\n"
+                dossier += f"**Audit Status:**  FAILED (Unverified figures: {', '.join(msg.get('fake_numbers', []))})\n\n"
         dossier += "---\n\n"
     return dossier
 
@@ -222,7 +222,7 @@ with st.sidebar:
                                                 )
                                                 if ingest_res.status_code == 200 and ingest_res.json().get('status') == 'success':
                                                     chunks_added = ingest_res.json().get('chunks_added', '?')
-                                                    st.success(f"✅ Successfully fetched and vectorized 10-K for {comp_name}! ({chunks_added} chunks indexed)")
+                                                    st.success(f" Successfully fetched and vectorized 10-K for {comp_name}! ({chunks_added} chunks indexed)")
                                                 else:
                                                     st.error(f"Failed to vectorize: {ingest_res.text}")
                                             except Exception as ingest_err:
@@ -259,7 +259,7 @@ with st.sidebar:
         mime="text/csv"
     )
 
-tab_chat, tab_dupont = st.tabs(["💬 FINANCIAL RAG INTELLIGENCE", "📊 DUPONT 3-STAGE ROE DECOMPOSITION"])
+tab_chat, tab_dupont = st.tabs([" FINANCIAL RAG INTELLIGENCE", " DUPONT 3-STAGE ROE DECOMPOSITION"])
 
 with tab_chat:
     for message in st.session_state.messages:
@@ -272,9 +272,9 @@ with tab_chat:
                         st.text(cite["text"])
             if "is_safe" in message:
                 if message["is_safe"]:
-                    ui_theme.neon_alert("✓ AUDIT PASSED: All numerical data mathematically verified against source documents.", 'success')
+                    ui_theme.neon_alert(" AUDIT PASSED: All numerical data mathematically verified against source documents.", 'success')
                 else:
-                    ui_theme.neon_alert(f"⚠ AUDIT FAILED (HALLUCINATION RISK) | Unverified figures: {', '.join(message['fake_numbers'])}", 'danger')
+                    ui_theme.neon_alert(f" AUDIT FAILED (HALLUCINATION RISK) | Unverified figures: {', '.join(message['fake_numbers'])}", 'danger')
 
     if prompt := st.chat_input("Ask a financial question..."):
         if not selected_companies:
@@ -291,8 +291,8 @@ with tab_chat:
          
             chunks = retrieve_chunks(prompt, selected_companies, top_k)
             if not chunks:
-                message_placeholder.warning("⚠️ No relevant documents found. Select a company with indexed data or upload a document first.")
-                st.session_state.messages.append({"role": "assistant", "content": "⚠️ No relevant documents found for your query."})
+                message_placeholder.warning(" No relevant documents found. Select a company with indexed data or upload a document first.")
+                st.session_state.messages.append({"role": "assistant", "content": " No relevant documents found for your query."})
             else:
                 context_text = "\n\n".join(
                     f"[{c['company']}, p.{c.get('page','N/A')}]: {c['text']}" for c in chunks
@@ -332,7 +332,7 @@ with tab_chat:
                                 answer = response["message"]["content"]
                         except Exception as ollama_err:
                             model_used = "Fallback (Ollama Offline)"
-                            answer = f"⚠️ Ollama is offline or llama3 model not pulled.\n\n**To fix:** Run `ollama pull llama3` in your terminal.\n\n**Retrieved Context (raw):**\n{context_text[:1000]}..."
+                            answer = f" Ollama is offline or llama3 model not pulled.\n\n**To fix:** Run `ollama pull llama3` in your terminal.\n\n**Retrieved Context (raw):**\n{context_text[:1000]}..."
                     else:
                         if not api_key:
                             model_used = "Demo/Mock Mode"
@@ -362,9 +362,9 @@ with tab_chat:
                     message_placeholder.markdown(f"**[{model_used}]**\n\n{answer}")
                     
                     if is_safe:
-                        ui_theme.neon_alert("✓ AUDIT PASSED: All numerical data verified against source documents.", 'success')
+                        ui_theme.neon_alert(" AUDIT PASSED: All numerical data verified against source documents.", 'success')
                     else:
-                        ui_theme.neon_alert(f"⚠ AUDIT FAILED (HALLUCINATION RISK) | Unverified figures: {', '.join(fake_numbers)}", 'danger')
+                        ui_theme.neon_alert(f" AUDIT FAILED (HALLUCINATION RISK) | Unverified figures: {', '.join(fake_numbers)}", 'danger')
                     
                     with st.expander("View Source Citations"):
                         for cite in chunks:
@@ -383,12 +383,12 @@ with tab_chat:
 
 
 with tab_dupont:
-    ui_theme.glass_panel("📊 DUPONT 3-STAGE ROE DECOMPOSITION FRAMEWORK")
+    ui_theme.glass_panel(" DUPONT 3-STAGE ROE DECOMPOSITION FRAMEWORK")
     st.markdown("<p style='color: #94a3b8; font-size: 14px;'>Deconstructs corporate profitability into Operational Efficiency (Net Margin), Capital Utilization (Asset Turnover), and Financial Leverage (Equity Multiplier).</p>", unsafe_allow_html=True)
     
     col_d1, col_d2 = st.columns(2)
     with col_d1:
-        st.markdown("#### 🏢 Reliance Industries Limited (FY24)")
+        st.markdown("####  Reliance Industries Limited (FY24)")
         r_rev = 1000122.0
         r_ni = 79020.0
         r_assets = 1812000.0
@@ -399,16 +399,16 @@ with tab_dupont:
         r_leverage = r_assets / r_eq
         r_roe = (r_ni / r_eq) * 100
         
-        ui_theme.glass_metric(f"{r_roe:.1f}%", "Return on Equity (ROE)", "💎")
+        ui_theme.glass_metric(f"{r_roe:.1f}%", "Return on Equity (ROE)", "")
         m1, m2, m3 = st.columns(3)
-        with m1: ui_theme.glass_metric(f"{r_margin:.1f}%", "1. Net Margin", "📈")
-        with m2: ui_theme.glass_metric(f"{r_turnover:.2f}x", "2. Asset Turnover", "🔄")
-        with m3: ui_theme.glass_metric(f"{r_leverage:.2f}x", "3. Leverage Mult.", "⚖️")
+        with m1: ui_theme.glass_metric(f"{r_margin:.1f}%", "1. Net Margin", "")
+        with m2: ui_theme.glass_metric(f"{r_turnover:.2f}x", "2. Asset Turnover", "")
+        with m3: ui_theme.glass_metric(f"{r_leverage:.2f}x", "3. Leverage Mult.", "")
         
         st.caption("• Drivers: Asset-heavy conglomerate model driving scale with moderate leverage and steady capital reinvestment.")
 
     with col_d2:
-        st.markdown("#### 🏢 Tata Consultancy Services (FY24)")
+        st.markdown("####  Tata Consultancy Services (FY24)")
         t_rev = 240893.0
         t_ni = 46099.0
         t_assets = 142800.0
@@ -419,16 +419,16 @@ with tab_dupont:
         t_leverage = t_assets / t_eq
         t_roe = (t_ni / t_eq) * 100
         
-        ui_theme.glass_metric(f"{t_roe:.1f}%", "Return on Equity (ROE)", "💎")
+        ui_theme.glass_metric(f"{t_roe:.1f}%", "Return on Equity (ROE)", "")
         m1, m2, m3 = st.columns(3)
-        with m1: ui_theme.glass_metric(f"{t_margin:.1f}%", "1. Net Margin", "📈")
-        with m2: ui_theme.glass_metric(f"{t_turnover:.2f}x", "2. Asset Turnover", "🔄")
-        with m3: ui_theme.glass_metric(f"{t_leverage:.2f}x", "3. Leverage Mult.", "⚖️")
+        with m1: ui_theme.glass_metric(f"{t_margin:.1f}%", "1. Net Margin", "")
+        with m2: ui_theme.glass_metric(f"{t_turnover:.2f}x", "2. Asset Turnover", "")
+        with m3: ui_theme.glass_metric(f"{t_leverage:.2f}x", "3. Leverage Mult.", "")
         
         st.caption("• Drivers: Asset-light high-margin IT exporter delivering premier capital return with zero net debt.")
 
     st.markdown("---")
-    st.markdown("#### 📊 Comparative DuPont Decomposition Matrix")
+    st.markdown("####  Comparative DuPont Decomposition Matrix")
     import pandas as pd
     dupont_df = pd.DataFrame([
         {
@@ -456,7 +456,7 @@ with tab_dupont:
     
     csv_dupont = dupont_df.to_csv(index=False).encode('utf-8')
     st.download_button(
-        label="📥 Export DuPont Financial Model (CSV)",
+        label=" Export DuPont Financial Model (CSV)",
         data=csv_dupont,
         file_name="DuPont_Analysis_Reliance_vs_TCS.csv",
         mime="text/csv",
