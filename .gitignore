@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+ENV/
+env/
+.DS_Store
+*.sqlite
+*.sqlite3
+*.db
+.pytest_cache/
+reports/
+hf_cache/
+llama_cache/
+local_model/
+index/chroma_db/
