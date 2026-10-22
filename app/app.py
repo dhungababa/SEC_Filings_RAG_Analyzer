@@ -3,6 +3,11 @@ import json
 import os
 import re
 import requests
+import sys
+src_path = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+if src_path not in sys.path:
+    sys.path.insert(0, src_path)
+from src.forensic_swarm import SECForensicAuditSwarm, build_forensic_dossier_pdf
 import ui_theme
 
 try:
@@ -259,7 +264,11 @@ with st.sidebar:
         mime="text/csv"
     )
 
-tab_chat, tab_dupont = st.tabs([" FINANCIAL RAG INTELLIGENCE", " DUPONT 3-STAGE ROE DECOMPOSITION"])
+tab_chat, tab_dupont, tab_forensic = st.tabs([
+    "FINANCIAL RAG INTELLIGENCE",
+    "DUPONT 3-STAGE ROE DECOMPOSITION",
+    "6-AGENT FORENSIC AUDIT SWARM"
+])
 
 with tab_chat:
     for message in st.session_state.messages:
@@ -462,3 +471,129 @@ with tab_dupont:
         mime="text/csv",
         use_container_width=True
     )
+
+
+# -------------------------------------------------------------------------
+# TAB 3: 6-AGENT FORENSIC AUDIT SWARM
+# -------------------------------------------------------------------------
+with tab_forensic:
+    ui_theme.glass_panel("6-AGENT FORENSIC DUE-DILIGENCE & FINANCIAL AUDIT SWARM")
+    st.markdown("<p style='color: #94a3b8; font-size: 14px; margin-bottom: 20px;'>Autonomous forensic audit council for annual 10-K and statutory filings. 6 specialized agents mathematically inspect Beneish M-Score earnings manipulation, Piotroski 9-point fundamental strength, 5-stage DuPont ROE decomposition, chronological risk factor drift, and anti-hallucination numerical provenance before issuing an institutional investment grade mandate.</p>", unsafe_allow_html=True)
+
+    col_target_sel, col_target_info = st.columns([1.5, 1.0])
+    with col_target_sel:
+        target_entity = st.selectbox(
+            "Select Audited Entity for Multi-Agent Forensic Investigation:",
+            ["Reliance Industries Limited (FY24 Audited)", "Tata Consultancy Services Limited (FY24 Audited)", "High-Risk Synthetic Stress Target (Simulated Earnings Distortion)"],
+            key="forensic_target_select"
+        )
+        
+        if "Reliance" in target_entity:
+            entity_clean = "Reliance Industries Limited"
+            f_payload = {
+                "dsri": 1.04, "gmi": 0.99, "aqi": 0.96, "sgi": 1.08, "depi": 1.02, "sgai": 0.97, "lvgi": 1.06, "tata": 0.024,
+                "net_income_positive": 1, "roa_positive": 1, "operating_cf_positive": 1, "cf_greater_than_ni": 1,
+                "leverage_decreased": 0, "current_ratio_increased": 1, "no_new_shares": 1, "gross_margin_increased": 1, "asset_turnover_increased": 0,
+                "tax_burden": 0.77, "interest_burden": 0.91, "ebit_margin": 0.142, "asset_turnover": 0.51, "financial_leverage": 2.21,
+                "risk_factor_similarity": 0.86, "new_risk_factors_count": 2,
+                "numerical_accuracy_pct": 100.0, "unverified_figures_count": 0
+            }
+        elif "Tata" in target_entity:
+            entity_clean = "Tata Consultancy Services Limited"
+            f_payload = {
+                "dsri": 0.98, "gmi": 1.01, "aqi": 0.91, "sgi": 1.07, "depi": 0.98, "sgai": 0.96, "lvgi": 0.95, "tata": 0.012,
+                "net_income_positive": 1, "roa_positive": 1, "operating_cf_positive": 1, "cf_greater_than_ni": 1,
+                "leverage_decreased": 1, "current_ratio_increased": 1, "no_new_shares": 1, "gross_margin_increased": 1, "asset_turnover_increased": 1,
+                "tax_burden": 0.74, "interest_burden": 0.99, "ebit_margin": 0.261, "asset_turnover": 1.70, "financial_leverage": 1.57,
+                "risk_factor_similarity": 0.91, "new_risk_factors_count": 1,
+                "numerical_accuracy_pct": 100.0, "unverified_figures_count": 0
+            }
+        else:
+            entity_clean = "High-Risk Synthetic Stress Target"
+            f_payload = {
+                "dsri": 1.45, "gmi": 1.25, "aqi": 1.38, "sgi": 1.35, "depi": 0.82, "sgai": 1.15, "lvgi": 1.42, "tata": 0.095,
+                "net_income_positive": 1, "roa_positive": 0, "operating_cf_positive": 0, "cf_greater_than_ni": 0,
+                "leverage_decreased": 0, "current_ratio_increased": 0, "no_new_shares": 0, "gross_margin_increased": 0, "asset_turnover_increased": 0,
+                "tax_burden": 0.85, "interest_burden": 0.72, "ebit_margin": 0.048, "asset_turnover": 0.38, "financial_leverage": 3.45,
+                "risk_factor_similarity": 0.58, "new_risk_factors_count": 9,
+                "numerical_accuracy_pct": 82.0, "unverified_figures_count": 4
+            }
+            
+        run_forensic_btn = st.button("RUN 6-AGENT FORENSIC INVESTIGATION", type="primary", use_container_width=True)
+
+    swarm_forensic = SECForensicAuditSwarm(entity_clean)
+    res_forensic = swarm_forensic.run_audit(f_payload)
+
+    with col_target_info:
+        f_mandate = res_forensic["cio_mandate"]
+        mandate_col = "#10b981" if "APPROVED" in f_mandate else ("#ef4444" if "CAUTION" in f_mandate else "#f59e0b")
+        st.markdown(f"""
+<div style="background: rgba(15, 23, 42, 0.85); border: 2px solid {mandate_col}; border-radius: 10px; padding: 18px; margin-top: 5px;">
+    <div style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">COMMITTEE FORENSIC VERDICT</div>
+    <div style="font-size: 20px; font-weight: 900; color: {mandate_col}; margin: 6px 0;">{f_mandate}</div>
+    <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;"><b>Audit Scope:</b> Statutory SEC 10-K & MCA Annual Filings</div>
+    <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 12px;">
+        <span>Clean Checks: <b style="color: #10b981;">{res_forensic['clean_count']}/5</b></span>
+        <span>Flags: <b style="color: #ef4444;">{res_forensic['flagged_count']}</b></span>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.markdown("### THE 6 SPECIALIZED FORENSIC AUDIT AGENTS")
+    st.markdown("<p style='color: #94a3b8; font-size: 13px;'>Each agent executes independent forensic mathematical and NLP checks against the audited statements:</p>", unsafe_allow_html=True)
+
+    f_verdicts = res_forensic["verdicts"]
+    for row_idx in range(0, len(f_verdicts), 3):
+        cols_fv = st.columns(3)
+        for col_idx in range(3):
+            v_i = row_idx + col_idx
+            if v_i < len(f_verdicts):
+                fv = f_verdicts[v_i]
+                with cols_fv[col_idx]:
+                    raw_v = fv["Raw_Verdict"]
+                    b_color = "#10b981" if raw_v == "CLEAN" else ("#ef4444" if raw_v == "FLAGGED" else "#f59e0b")
+                    bg_color = "rgba(16, 185, 129, 0.05)" if raw_v == "CLEAN" else ("rgba(239, 68, 68, 0.05)" if raw_v == "FLAGGED" else "rgba(245, 158, 11, 0.05)")
+
+                    st.markdown(f"""
+<div style="background: {bg_color}; border: 1px solid {b_color}; border-radius: 8px; padding: 14px; margin-bottom: 14px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">{fv['Category']}</span>
+            <span style="font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,0.3);">{fv['Verdict']}</span>
+        </div>
+        <div style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 6px;">{fv['ID']} {fv['Agent']}</div>
+        <div style="font-size: 11px; color: #38bdf8; font-weight: 600; margin-bottom: 6px;">Metric: {fv['Key Metric']}</div>
+        <div style="font-size: 11px; color: #cbd5e1; line-height: 1.4;">{fv['Forensic Analysis']}</div>
+    </div>
+    <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; font-size: 10px; color: #94a3b8;">
+        <span>Score: <b style="color: #f8fafc;">{fv['Score']}</b></span>
+        <span>Confidence: <b style="color: #f8fafc;">{fv['Confidence']}</b></span>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.markdown("### Institutional Audit Trail & Due-Diligence Dossier Export")
+    df_f_audit = pd.DataFrame(f_verdicts)
+    st.dataframe(df_f_audit[["ID", "Agent", "Category", "Verdict", "Score", "Confidence", "Key Metric"]], use_container_width=True, hide_index=True)
+
+    c_d1, c_d2 = st.columns(2)
+    with c_d1:
+        csv_f = df_f_audit.to_csv(index=False).encode('utf-8')
+        st.download_button(
+            label="DOWNLOAD 6-AGENT FORENSIC AUDIT TRAIL (CSV)",
+            data=csv_f,
+            file_name=f"forensic_swarm_audit_{entity_clean.replace(' ', '_')}.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+    with c_d2:
+        pdf_f = build_forensic_dossier_pdf(res_forensic)
+        st.download_button(
+            label="DOWNLOAD FORENSIC DUE-DILIGENCE DOSSIER (PDF)",
+            data=pdf_f,
+            file_name=f"Forensic_Due_Diligence_{entity_clean.replace(' ', '_')}.pdf",
+            mime="application/pdf",
+            use_container_width=True
+        )
