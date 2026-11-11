@@ -1,15 +1,17 @@
-﻿version: '3.8'
+version: '3.8'
 
 services:
   rag-analyzer:
     build: .
     ports:
-      - "8502:8501"  # Maps port 8502 on host to 8501 in container
-      - "8090:8090"  # FastAPI port
+      - "8502:8501"  # Maps port 8502 on host to 8501 in container (Streamlit)
+      - "9002:9002"  # Maps port 9002 on host to 9002 in container (FastAPI)
     volumes:
       - ./data:/app/data
       - ./index:/app/index
       - ./local_model:/app/local_model
     environment:
       - PYTHONUNBUFFERED=1
+      - RAG_BACKEND_PORT=9002
+      - RAG_BACKEND_URL=http://localhost:9002
     restart: unless-stopped

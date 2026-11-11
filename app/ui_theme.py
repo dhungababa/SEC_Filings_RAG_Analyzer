@@ -1,515 +1,277 @@
 """
-ui_theme.py — Shared Futuristic Dark Glassmorphism Theme for FinTech Projects
-Provides CSS animations, glassmorphism cards, gradient headers, and neon alerts.
+ui_theme.py — SEC Filings RAG & Forensic Audit Design System
+Wall Street Equity Research & Financial Forensic Examination Terminal.
+Inspired by Goldman Sachs Marquee, AlphaSense, and PitchBook Institutional.
 """
 import streamlit as st
 
-# ============================================================
-# MASTER CSS — Dark Glassmorphism + Animations
-# ============================================================
-MASTER_CSS = """
+SEC_CSS = """
 <style>
-    /* ===== GOOGLE FONTS ===== */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
-    /* ===== ANIMATED PARTICLE BACKGROUND ===== */
-    @keyframes float-particle-1 {
-        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-        25% { transform: translate(100px, -50px) scale(1.2); opacity: 0.5; }
-        50% { transform: translate(200px, 20px) scale(0.8); opacity: 0.2; }
-        75% { transform: translate(50px, 80px) scale(1.1); opacity: 0.4; }
-    }
-    @keyframes float-particle-2 {
-        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
-        33% { transform: translate(-80px, 60px) scale(1.3); opacity: 0.4; }
-        66% { transform: translate(60px, -90px) scale(0.7); opacity: 0.3; }
-    }
-    @keyframes float-particle-3 {
-        0%, 100% { transform: translate(0, 0); opacity: 0.15; }
-        50% { transform: translate(-120px, -40px); opacity: 0.35; }
-    }
-    @keyframes glow-pulse {
-        0%, 100% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.15); }
-        50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.3), 0 0 60px rgba(0, 212, 255, 0.1); }
-    }
-    @keyframes breathing-glow {
-        0%, 100% { box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.5); border-top: 1px solid rgba(255,255,255,0.1); }
-        50% { box-shadow: 0 4px 30px -2px rgba(0, 212, 255, 0.15); border-top: 1px solid rgba(0, 212, 255, 0.25); }
-    }
-    @keyframes scan-line {
-        0% { transform: translateY(-100%); }
-        100% { transform: translateY(100%); }
-    }
-    @keyframes gradient-shift {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-    @keyframes fade-in-up {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pulse-red {
-        0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
-        70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
-    @keyframes pulse-green {
-        0% { box-shadow: 0 0 0 0 rgba(0, 208, 132, 0.4); }
-        70% { box-shadow: 0 0 0 10px rgba(0, 208, 132, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(0, 208, 132, 0); }
-    }
-    @keyframes neon-border {
-        0%, 100% { border-color: rgba(0, 212, 255, 0.3); }
-        50% { border-color: rgba(0, 212, 255, 0.7); }
-    }
-    @keyframes typing-cursor {
-        0%, 100% { border-right-color: transparent; }
-        50% { border-right-color: #00d4ff; }
-    }
-    @keyframes slide-in-right {
-        from { opacity: 0; transform: translateX(30px); }
-        to { opacity: 1; transform: translateX(0); }
-    }
-
-    /* ===== GLOBAL APP BACKGROUND ===== */
+    /* ===== CANVAS & CORE BACKGROUND ===== */
     [data-testid="stAppViewContainer"], .stApp {
-        background: #0a0e27 !important;
-        background-image:
-            radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
-            radial-gradient(circle at 85% 60%, rgba(0, 212, 255, 0.06) 0%, transparent 50%),
-            radial-gradient(circle at 50% 90%, rgba(0, 208, 132, 0.04) 0%, transparent 50%) !important;
-        color: #e2e8f0 !important;
-        font-family: 'Inter', sans-serif !important;
+        background: #090E1A !important;
+        background-image: 
+            radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.06) 0px, transparent 50%),
+            radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.4) 0px, transparent 50%),
+            linear-gradient(180deg, #090E1A 0%, #0D1527 100%) !important;
+        color: #F1F5F9 !important;
+        font-family: 'Inter', -apple-system, sans-serif !important;
     }
+
     [data-testid="stHeader"] {
-        background: rgba(10, 14, 39, 0.8) !important;
-        backdrop-filter: blur(10px) !important;
+        background: rgba(9, 14, 26, 0.90) !important;
+        backdrop-filter: blur(16px) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
     }
-    /* Hide default streamlit chrome */
-    #MainMenu {visibility: hidden !important;}
-    footer {visibility: hidden !important;}
+
+    #MainMenu, footer { visibility: hidden !important; }
 
     /* ===== TYPOGRAPHY ===== */
-    h1 {
-        background: linear-gradient(135deg, #00d4ff, #8b5cf6, #00d084) !important;
-        background-size: 200% 200% !important;
-        animation: gradient-shift 4s ease infinite !important;
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-        font-weight: 900 !important;
-        letter-spacing: -1px !important;
+    h1, h2, h3, h4, h5, h6 {
         font-family: 'Inter', sans-serif !important;
-        text-align: center !important;
-    }
-    h2, h3, h4, h5 {
-        font-family: 'Inter', sans-serif !important;
-        color: #f1f5f9 !important;
+        color: #F8FAFC !important;
         font-weight: 700 !important;
-    }
-    p, span, label, li {
-        color: #cbd5e1 !important;
-        font-family: 'Inter', sans-serif !important;
-    }
-    a { color: #00d4ff !important; }
-
-    /* ===== SIDEBAR DARK GLASS ===== */
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0d1130 0%, #0a0e27 100%) !important;
-        border-right: 1px solid rgba(0, 212, 255, 0.1) !important;
-    }
-    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2,
-    [data-testid="stSidebar"] h3, [data-testid="stSidebar"] h4 {
-        color: #00d4ff !important;
-        -webkit-text-fill-color: #00d4ff !important;
-        background: none !important;
-        font-size: 16px !important;
+        letter-spacing: -0.015em !important;
     }
 
-    /* ===== GLASSMORPHISM METRIC CARDS ===== */
-    .glass-metric {
-        background: rgba(15, 23, 42, 0.6);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 16px;
-        padding: 28px 22px;
-        text-align: center;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        animation: breathing-glow 3s ease-in-out infinite, fade-in-up 0.6s ease-out;
-        position: relative;
-        overflow: hidden;
-    }
-    .glass-metric::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.5), transparent);
-        opacity: 0;
-        transition: opacity 0.4s;
-    }
-    .glass-metric:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 16px 40px -4px rgba(0, 212, 255, 0.2);
-        border-top: 1px solid rgba(0, 212, 255, 0.4);
-    }
-    .glass-metric:hover::before { opacity: 1; }
-    .glass-metric .metric-value {
-        font-size: 34px;
-        background: linear-gradient(135deg, #00d4ff, #00d084);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 800;
-        letter-spacing: -0.5px;
-        margin-bottom: 6px;
-    }
-    .glass-metric .metric-label {
-        font-size: 12px;
-        color: #64748b !important;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        font-weight: 600;
+    .tabular-mono, code, .stMetricValue, [data-testid="stMetricValue"] {
+        font-family: 'JetBrains Mono', monospace !important;
+        font-variant-numeric: tabular-nums !important;
     }
 
-    /* ===== AI GLASS CONTENT BOX ===== */
-    .ai-glass-box {
-        padding: 26px;
-        background: rgba(15, 23, 42, 0.5);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(139, 92, 246, 0.2);
-        border-left: 4px solid #8b5cf6;
-        border-radius: 14px;
-        margin-bottom: 20px;
-        box-shadow: 0 0 20px rgba(139, 92, 246, 0.08);
-        transition: all 0.35s ease;
-        animation: fade-in-up 0.5s ease-out;
-    }
-    .ai-glass-box:hover {
-        box-shadow: 0 0 35px rgba(139, 92, 246, 0.2);
-        border-color: rgba(139, 92, 246, 0.4);
-    }
-
-    /* ===== NEON ALERT BOXES ===== */
-    .neon-alert-danger {
-        background: rgba(239, 68, 68, 0.08);
-        border: 1px solid rgba(239, 68, 68, 0.4);
-        border-left: 4px solid #ef4444;
-        color: #fca5a5 !important;
-        padding: 18px 22px;
-        border-radius: 12px;
-        font-weight: 600;
-        animation: pulse-red 2s infinite;
-        margin-bottom: 16px;
-    }
-    .neon-alert-success {
-        background: rgba(0, 208, 132, 0.06);
-        border: 1px solid rgba(0, 208, 132, 0.3);
-        border-left: 4px solid #00d084;
-        color: #6ee7b7 !important;
-        padding: 18px 22px;
-        border-radius: 12px;
-        font-weight: 600;
-        animation: pulse-green 2.5s infinite;
-        margin-bottom: 16px;
-    }
-    .neon-alert-warning {
-        background: rgba(245, 158, 11, 0.08);
-        border: 1px solid rgba(245, 158, 11, 0.3);
-        border-left: 4px solid #f59e0b;
-        color: #fcd34d !important;
-        padding: 18px 22px;
-        border-radius: 12px;
-        font-weight: 600;
-        margin-bottom: 16px;
-    }
-    .neon-alert-info {
-        background: rgba(0, 212, 255, 0.05);
-        border: 1px solid rgba(0, 212, 255, 0.2);
-        border-left: 4px solid #00d4ff;
-        color: #7dd3fc !important;
-        padding: 18px 22px;
-        border-radius: 12px;
-        font-weight: 600;
-        margin-bottom: 16px;
-    }
-
-    /* ===== TERMINAL BOX ===== */
-    .cyber-terminal {
-        background: rgba(0, 10, 20, 0.8);
-        border: 1px solid rgba(0, 212, 255, 0.15);
-        border-left: 4px solid #00d4ff;
-        padding: 20px;
-        font-family: 'JetBrains Mono', 'Courier New', monospace;
-        color: #4ade80 !important;
-        border-radius: 10px;
-        white-space: pre-wrap;
-        font-size: 13px;
-        line-height: 1.7;
-        position: relative;
-        overflow: hidden;
-        box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
-    }
-    .cyber-terminal * { color: #4ade80 !important; font-family: 'JetBrains Mono', monospace !important; }
-
-    /* ===== CONTROL PANEL ===== */
-    .glass-panel {
-        background: rgba(15, 23, 42, 0.4);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 14px;
-        padding: 22px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    /* ===== BUTTONS ===== */
-    .stButton>button {
-        width: 100%;
-        border: 1px solid rgba(0, 212, 255, 0.3) !important;
-        background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(139, 92, 246, 0.15)) !important;
-        color: #e2e8f0 !important;
-        font-weight: 700 !important;
-        padding: 12px 20px !important;
+    /* ===== STREAMLIT TAB BAR PILLS ===== */
+    .stTabs [data-baseweb="tab-list"] {
+        background: #111A2E !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
         border-radius: 10px !important;
-        font-family: 'Inter', sans-serif !important;
-        letter-spacing: 0.5px !important;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        text-transform: uppercase !important;
-        font-size: 13px !important;
-    }
-    .stButton>button * { color: #e2e8f0 !important; }
-    .stButton>button:hover {
-        background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(139, 92, 246, 0.3)) !important;
-        border-color: rgba(0, 212, 255, 0.6) !important;
-        box-shadow: 0 0 20px rgba(0, 212, 255, 0.2) !important;
-        transform: translateY(-2px) !important;
+        padding: 5px !important;
+        gap: 6px !important;
     }
 
-    /* ===== TABS ===== */
-    .stTabs [data-baseweb="tab-list"] { gap: 8px; }
     .stTabs [data-baseweb="tab"] {
-        background: rgba(15, 23, 42, 0.5) !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        border-radius: 10px 10px 0 0 !important;
-        color: #94a3b8 !important;
-        padding: 12px 24px !important;
-        font-weight: 600 !important;
-        transition: all 0.3s ease !important;
-    }
-    .stTabs [aria-selected="true"] {
-        background: rgba(0, 212, 255, 0.08) !important;
-        border-color: rgba(0, 212, 255, 0.3) !important;
-        border-bottom-color: transparent !important;
-        border-top: 3px solid #00d4ff !important;
-        color: #00d4ff !important;
-        box-shadow: 0 -4px 15px rgba(0, 212, 255, 0.1) !important;
-    }
-
-    /* ===== INPUTS & CHAT INPUT ===== */
-    .stTextInput>div>div>input, .stSelectbox>div>div>div,
-    .stMultiSelect>div>div>div, .stTextArea>div>div>textarea,
-    [data-testid="stChatInput"] {
-        background: rgba(15, 23, 42, 0.8) !important;
-        border: 1px solid rgba(0, 212, 255, 0.2) !important;
-        border-radius: 10px !important;
-        color: #e2e8f0 !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 7px !important;
+        color: #94A3B8 !important;
         font-family: 'Inter', sans-serif !important;
-    }
-    .stTextInput>div>div>input:focus, .stTextArea>div>div>textarea:focus,
-    [data-testid="stChatInput"]:focus-within {
-        border-color: rgba(0, 212, 255, 0.6) !important;
-        box-shadow: 0 0 12px rgba(0, 212, 255, 0.2) !important;
-    }
-    /* Fix chat input text color */
-    [data-testid="stChatInputTextArea"] {
-        background: transparent !important;
-        color: #e2e8f0 !important;
-    }
-
-    /* ===== CHAT MESSAGES ===== */
-    [data-testid="stChatMessage"] {
-        background: rgba(15, 23, 42, 0.6) !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        border-radius: 14px !important;
-        backdrop-filter: blur(10px) !important;
-        animation: fade-in-up 0.4s ease-out !important;
-    }
-
-    /* ===== EXPANDER ===== */
-    .streamlit-expanderHeader {
-        background: rgba(15, 23, 42, 0.6) !important;
-        border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        border-radius: 10px !important;
-        color: #94a3b8 !important;
+        font-size: 13px !important;
         font-weight: 600 !important;
-    }
-
-    /* ===== FILE UPLOADER ===== */
-    [data-testid="stFileUploader"] {
-        background: rgba(15, 23, 42, 0.6) !important;
-        border: 2px dashed rgba(0, 212, 255, 0.3) !important;
-        border-radius: 14px !important;
-        padding: 10px !important;
-        transition: all 0.3s ease !important;
-    }
-    [data-testid="stFileUploader"]:hover {
-        border-color: rgba(0, 212, 255, 0.6) !important;
-        box-shadow: 0 0 15px rgba(0, 212, 255, 0.15) !important;
-        background: rgba(15, 23, 42, 0.8) !important;
-    }
-    [data-testid="stFileUploaderDropzone"] {
-        background: transparent !important;
-    }
-    [data-testid="stFileUploaderDropzone"] div, 
-    [data-testid="stFileUploaderDropzone"] span, 
-    [data-testid="stFileUploaderDropzone"] small {
-        color: #e2e8f0 !important;
-    }
-    [data-testid="stFileUploaderDropzone"] button {
-        background: rgba(0, 212, 255, 0.1) !important;
-        color: #00d4ff !important;
-        border: 1px solid rgba(0, 212, 255, 0.3) !important;
-    }
-
-    /* ===== DATAFRAME ===== */
-    .stDataFrame { border-radius: 12px; overflow: hidden; }
-
-    /* ===== DIVIDER ===== */
-    hr { border-color: rgba(255, 255, 255, 0.06) !important; }
-
-    /* ===== RADIO BUTTONS ===== */
-    .stRadio > div { gap: 8px; }
-    .stRadio label {
-        background: rgba(15, 23, 42, 0.4) !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        border-radius: 8px !important;
         padding: 8px 16px !important;
-        transition: all 0.3s ease !important;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .stTabs [aria-selected="true"] {
+        background: #1E2D4A !important;
+        color: #60A5FA !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(96, 165, 250, 0.3) !important;
+    }
+
+    /* ===== SIDEBAR REFINEMENT ===== */
+    [data-testid="stSidebar"] {
+        background: #0B1120 !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* ===== INSTITUTIONAL AUDIT CARDS ===== */
+    .sec-metric-card {
+        background: #111A2E;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 16px 18px;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sec-metric-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(96, 165, 250, 0.4);
+    }
+
+    .sec-metric-val {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 26px;
+        font-weight: 700;
+        color: #60A5FA;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+        margin-top: 4px;
+    }
+
+    .sec-metric-lbl {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #64748B;
+    }
+
+    /* ===== STREAMLIT BUTTON OVERRIDES ===== */
+    .stButton > button {
+        background: #2563EB !important;
+        background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        border-radius: 8px !important;
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+        font-size: 13px !important;
+        letter-spacing: 0.02em !important;
+        padding: 8px 18px !important;
+        transition: all 0.2s ease !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    }
+
+    .stButton > button:hover {
+        background: linear-gradient(180deg, #1D4ED8 0%, #1E40AF 100%) !important;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+        transform: translateY(-1px) !important;
+    }
+
+    /* ===== AUDIT PULSE ===== */
+    .sec-pulse {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3B82F6;
+        box-shadow: 0 0 0 rgba(59, 130, 246, 0.4);
+        animation: sec-pulse-ring 2s infinite;
+        margin-right: 6px;
+    }
+
+    @keyframes sec-pulse-ring {
+        0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+        70% { box-shadow: 0 0 0 7px rgba(59, 130, 246, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
     }
 </style>
 """
 
-# ============================================================
-# HELPER FUNCTIONS
-# ============================================================
-
 def inject_theme():
-    """Inject the complete dark glassmorphism theme into the Streamlit app."""
-    st.markdown(MASTER_CSS, unsafe_allow_html=True)
+    """Inject institutional SEC filings RAG styling."""
+    st.markdown(SEC_CSS, unsafe_allow_html=True)
 
+def render_html(html: str):
+    st.markdown(html, unsafe_allow_html=True)
+
+def render_ecosystem_header(active_app: str = "sec"):
+    """Institutional top-tier global navigation bar with live SEC audit telemetry."""
+    quant_active = 'background: #0284C7; color: #FFFFFF; border-color: #38BDF8;' if active_app == 'quant' else 'background: #111A2E; color: #94A3B8; border-color: rgba(255,255,255,0.08);'
+    sec_active = 'background: #2563EB; color: #FFFFFF; border-color: #60A5FA;' if active_app == 'sec' else 'background: #111A2E; color: #94A3B8; border-color: rgba(255,255,255,0.08);'
+    upi_active = 'background: #E11D48; color: #FFFFFF; border-color: #FB7185;' if active_app == 'upi' else 'background: #111A2E; color: #94A3B8; border-color: rgba(255,255,255,0.08);'
+
+    html = f"""
+    <div style="background: #0B1120; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="display: flex; align-items: center;">
+                <span class="sec-pulse"></span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #60A5FA; letter-spacing: 0.05em;">SEC EDGAR CLIENT: ACTIVE</span>
+            </div>
+            <div style="height: 14px; width: 1px; background: rgba(255,255,255,0.15);"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #94A3B8; display: flex; gap: 16px;">
+                <span>CORPUS: <b style="color: #F8FAFC;">US-GAAP / XBRL</b></span>
+                <span>HALLUCINATION GUARD: <span style="color: #10B981; font-weight: 700;">ENFORCED</span></span>
+                <span>VECTOR ENGINE: <b style="color: #F8FAFC;">FAISS Flat-L2</b></span>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <a href="http://localhost:8501" target="_blank" style="text-decoration: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; border: 1px solid; {quant_active} transition: all 0.15s ease;">📈 Alpha Quant (8501)</a>
+            <a href="http://localhost:8502" target="_blank" style="text-decoration: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; border: 1px solid; {sec_active} transition: all 0.15s ease;">📜 SEC Filing RAG (8502)</a>
+            <a href="http://localhost:8503" target="_blank" style="text-decoration: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; border: 1px solid; {upi_active} transition: all 0.15s ease;">🛡️ UPI Cyber SOC (8503)</a>
+        </div>
+    </div>
+    """
+    st.markdown(html, unsafe_allow_html=True)
 
 def gradient_header(title: str, subtitle: str = ""):
-    """Render a gradient-animated title with optional subtitle."""
-    st.markdown(f"<h1>{title}</h1>", unsafe_allow_html=True)
-    if subtitle:
-        st.markdown(
-            f"<p style='text-align: center; color: #64748b !important; font-size: 16px; "
-            f"font-weight: 500; letter-spacing: 0.5px; margin-top: -10px;'>{subtitle}</p>",
-            unsafe_allow_html=True
-        )
-
-
-def glass_metric(value: str, label: str, icon: str = ""):
-    """Render a single glassmorphism metric card with breathing glow."""
-    icon_html = f"<div style='font-size: 28px; margin-bottom: 8px;'>{icon}</div>" if icon else ""
+    sub_html = f"<p style='color: #94A3B8; font-size: 14px; margin-top: 4px; font-weight: 400;'>{subtitle}</p>" if subtitle else ""
     st.markdown(f"""
-    <div class="glass-metric">
-        {icon_html}
-        <div class="metric-value">{value}</div>
-        <div class="metric-label">{label}</div>
+    <div style="margin-bottom: 22px;">
+        <h2 style="font-size: 24px; font-weight: 800; color: #F8FAFC; margin: 0; letter-spacing: -0.015em;">{title}</h2>
+        {sub_html}
     </div>
     """, unsafe_allow_html=True)
 
+def glass_metric(value: str, label: str, icon: str = ""):
+    st.markdown(f"""
+    <div class="sec-metric-card">
+        <div class="sec-metric-lbl">{label}</div>
+        <div class="sec-metric-val">{value}</div>
+    </div>
+    """, unsafe_allow_html=True)
 
 def glass_metric_row(metrics: list):
-    """Render a row of glassmorphism metrics. Each item: (value, label, icon)."""
     cols = st.columns(len(metrics))
-    for col, (value, label, icon) in zip(cols, metrics):
+    for col, item in zip(cols, metrics):
+        val = item[0]
+        lbl = item[1]
         with col:
-            glass_metric(value, label, icon)
+            glass_metric(val, lbl)
 
-
-def ai_box(content: str, border_color: str = "#8b5cf6"):
-    """Render an AI-styled glassmorphism content box."""
+def glass_panel(title: str):
     st.markdown(f"""
-    <div class="ai-glass-box" style="border-left-color: {border_color};">
+    <div style="border-left: 3px solid #2563EB; background: #111A2E; padding: 8px 14px; border-radius: 0 6px 6px 0; margin-bottom: 14px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #60A5FA; letter-spacing: 0.05em; text-transform: uppercase;">
+            {title}
+        </span>
+    </div>
+    """, unsafe_allow_html=True)
+
+def neon_alert(message: str, alert_type: str = "info"):
+    colors = {
+        "danger": ("#EF4444", "rgba(239, 68, 68, 0.10)"),
+        "success": ("#10B981", "rgba(16, 185, 129, 0.10)"),
+        "warning": ("#F59E0B", "rgba(245, 158, 11, 0.10)"),
+        "info": ("#60A5FA", "rgba(96, 165, 250, 0.10)")
+    }
+    border, bg = colors.get(alert_type, ("#60A5FA", "rgba(96, 165, 250, 0.10)"))
+    st.markdown(f"""
+    <div style="background: {bg}; border: 1px solid {border}40; border-left: 3px solid {border}; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; color: #F1F5F9; font-size: 13px; font-weight: 500;">
+        {message}
+    </div>
+    """, unsafe_allow_html=True)
+
+def ai_box(content: str, border_color: str = "#2563EB"):
+    st.markdown(f"""
+    <div style="background: #111A2E; border: 1px solid rgba(255, 255, 255, 0.08); border-left: 3px solid {border_color}; border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; color: #E2E8F0; font-size: 14px; line-height: 1.6;">
         {content}
     </div>
     """, unsafe_allow_html=True)
 
-
-def cyber_terminal(content: str, title: str = "SYSTEM OUTPUT"):
-    """Render a cyberpunk-style terminal output box."""
+def cyber_terminal(content: str, title: str = "AUDIT TRACE"):
     st.markdown(f"""
-    <div class="cyber-terminal">
-<span style="color: #00d4ff !important; font-weight: 700;">▶ {title}</span>
-────────────────────────────────────────
-{content}
+    <div style="background: #090E1A; border: 1px solid #1E2D4A; border-radius: 8px; padding: 14px 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #60A5FA; margin-bottom: 16px; line-height: 1.5;">
+        <span style="color: #64748B; font-weight: 700;">// {title}</span><br>
+        {content}
     </div>
     """, unsafe_allow_html=True)
-
-
-def neon_alert(message: str, alert_type: str = "info"):
-    """Render a neon-glow alert box. Types: danger, success, warning, info."""
-    icons = {"danger": "", "success": "", "warning": "", "info": "ℹ"}
-    icon = icons.get(alert_type, "ℹ")
-    st.markdown(f"""
-    <div class="neon-alert-{alert_type}">
-        {icon} {message}
-    </div>
-    """, unsafe_allow_html=True)
-
-
-def glass_panel(title: str):
-    """Render a glass panel header card."""
-    st.markdown(f"""
-    <div class="glass-panel">
-        <h4 style="color: #00d4ff !important; margin: 0; font-weight: 700;
-            letter-spacing: 1px; text-transform: uppercase; font-size: 14px;">
-            [ {title} ]
-        </h4>
-    </div>
-    """, unsafe_allow_html=True)
-
 
 def section_divider():
-    """Render a subtle neon divider."""
-    st.markdown("""
-    <div style="height: 1px; background: linear-gradient(90deg, transparent,
-        rgba(0, 212, 255, 0.3), rgba(139, 92, 246, 0.3), transparent);
-        margin: 30px 0;"></div>
-    """, unsafe_allow_html=True)
+    st.markdown("<div style='height: 1px; background: rgba(255, 255, 255, 0.08); margin: 24px 0;'></div>", unsafe_allow_html=True)
 
-
-# ============================================================
-# PLOTLY DARK THEME
-# ============================================================
 PLOTLY_DARK_LAYOUT = dict(
-    paper_bgcolor='rgba(10, 14, 39, 0.0)',
-    plot_bgcolor='rgba(10, 14, 39, 0.3)',
-    font=dict(family='Inter', color='#94a3b8'),
+    paper_bgcolor='rgba(0, 0, 0, 0)',
+    plot_bgcolor='rgba(17, 26, 46, 0.4)',
+    font=dict(family='Inter', color='#94A3B8', size=11),
     xaxis=dict(
-        gridcolor='rgba(255,255,255,0.04)',
-        zerolinecolor='rgba(255,255,255,0.06)',
-        tickfont=dict(color='#64748b')
+        gridcolor='rgba(255, 255, 255, 0.05)',
+        zerolinecolor='rgba(255, 255, 255, 0.08)',
+        tickfont=dict(family='JetBrains Mono', size=10, color='#64748B')
     ),
     yaxis=dict(
-        gridcolor='rgba(255,255,255,0.04)',
-        zerolinecolor='rgba(255,255,255,0.06)',
-        tickfont=dict(color='#64748b')
+        gridcolor='rgba(255, 255, 255, 0.05)',
+        zerolinecolor='rgba(255, 255, 255, 0.08)',
+        tickfont=dict(family='JetBrains Mono', size=10, color='#64748B')
     ),
-    legend=dict(font=dict(color='#94a3b8')),
+    legend=dict(font=dict(size=11, color='#94A3B8')),
     hoverlabel=dict(
-        bgcolor='rgba(15, 23, 42, 0.9)',
-        bordercolor='rgba(0, 212, 255, 0.3)',
-        font=dict(color='#e2e8f0', family='Inter')
+        bgcolor='#111A2E',
+        bordercolor='#60A5FA',
+        font=dict(family='JetBrains Mono', color='#F8FAFC', size=11)
     ),
-    margin=dict(l=40, r=40, t=40, b=40),
+    margin=dict(l=30, r=30, t=30, b=30),
 )
 
 def apply_plotly_dark(fig):
-    """Apply the dark neon theme to any Plotly figure."""
     fig.update_layout(**PLOTLY_DARK_LAYOUT)
     return fig

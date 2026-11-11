@@ -1,4 +1,4 @@
-﻿FROM python:3.10-slim
+FROM python:3.10-slim
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 EXPOSE 8501
-EXPOSE 8090
+EXPOSE 9002
 
 # The startup script will run both FastAPI and Streamlit
-CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port 8090 & streamlit run app/app.py --server.port=8501 --server.address=0.0.0.0"]
+CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port 9002 & streamlit run app/app.py --server.port=8501 --server.address=0.0.0.0"]
