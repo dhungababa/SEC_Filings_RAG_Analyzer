@@ -32,15 +32,20 @@ embed_source = model_path if os.path.exists(model_path) else "sentence-transform
 embed_model = SentenceTransformer(model_path, local_files_only=True) if os.path.exists(model_path) else SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
 def get_safe_company_dir(company: str) -> str:
-    """Sanitize company identifier to prevent Path Traversal (CWE-22) attacks."""
-    clean_name = re.sub(r'[^a-zA-Z0-9_\-\. ]', '', company).strip()
-    if not clean_name or '..' in clean_name or clean_name.startswith(('/', '\\')):
-        raise HTTPException(status_code=400, detail="Invalid company identifier")
-    index_root = os.path.abspath(os.path.join(base_dir, "../index"))
-    target_dir = os.path.abspath(os.path.join(index_root, clean_name))
-    if os.path.commonpath([index_root, target_dir]) != index_root:
+    """Sanitize company identifier to prevent Path Traversal (CWE-22) attacks.
+    Strict allowlist: only alphanumeric, underscore, hyphen, 1-64 chars.
+    Rejects "." bypass where clean_name equals "." resolving to index_root itself.
+    """
+    clean_name = re.sub(r'[^a-zA-Z0-9_\-]', '', company).strip()
+    if not clean_name or not re.match(r'^[A-Za-z0-9_-]{1,64}$', clean_name):
+        raise HTTPException(status_code=400, detail="Invalid company identifier: use only letters, digits, _ or -")
+    import pathlib as _pl
+    index_root = _pl.Path(os.path.abspath(os.path.join(base_dir, "../index")))
+    target_dir = _pl.Path(os.path.abspath(os.path.join(str(index_root), clean_name)))
+    # Reject if target IS the root itself or does not start strictly inside root
+    if target_dir == index_root or not str(target_dir).startswith(str(index_root) + os.sep):
         raise HTTPException(status_code=400, detail="Path traversal detected")
-    return target_dir
+    return str(target_dir)
 
 @app.get("/health")
 def health_check():

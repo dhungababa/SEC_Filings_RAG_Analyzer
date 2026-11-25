@@ -197,7 +197,7 @@ def test_beneish_m_score_model():
 
     # Verify formula precision
     expected_m = (-4.84 + 0.920*1.45 + 0.528*1.25 + 0.404*1.38 + 0.892*1.35 +
-                  0.115*0.82 - 0.172*1.15 + 4.037*0.095 + 0.0327*1.42)
+                  0.115*0.82 - 0.172*1.15 + 4.679*0.095 - 0.327*1.42)
     assert abs(stress_res["m_score"] - expected_m) < 1e-4
 
 def test_altman_z_score_model():

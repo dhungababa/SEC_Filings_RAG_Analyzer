@@ -99,7 +99,7 @@ class SECForensicAuditSwarm:
         # Standard Beneish M-Score Formula
         m_score = (-4.84 + 0.920 * dsri + 0.528 * gmi + 0.404 * aqi + 
                    0.892 * sgi + 0.115 * depi - 0.172 * sgai + 
-                   4.037 * tata + 0.0327 * lvgi)
+                   4.679 * tata + -0.327 * lvgi)
         
         m_score = round(m_score, 2)
 

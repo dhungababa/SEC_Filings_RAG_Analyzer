@@ -1,4 +1,6 @@
 import streamlit as st
+import os
+_ANALYST_PIN = os.environ.get("ANALYST_PIN", "").strip()
 import json
 import os
 import re
@@ -34,7 +36,7 @@ if not st.session_state.get("authenticated", False):
     ui_theme.glass_panel("Authentication Required")
     pin = st.text_input("Enter Analyst PIN", type="password")
     if pin:
-        if pin == "1234":
+        if _ANALYST_PIN and pin == _ANALYST_PIN:
             st.session_state.authenticated = True
             st.rerun()
         else:

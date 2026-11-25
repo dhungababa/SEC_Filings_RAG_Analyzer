@@ -45,8 +45,8 @@ def compute_beneish_m_score(financials: dict) -> dict:
         + 0.892 * sgi
         + 0.115 * depi
         - 0.172 * sgai
-        + 4.037 * tata
-        + 0.0327 * lvgi
+        + 4.679 * tata
+        - 0.327 * lvgi
     )
 
     threshold = -1.78
