@@ -6,9 +6,15 @@ lxml
 sentence-transformers==3.0.1
 faiss-cpu==1.8.0
 numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+plotly==5.24.0
+fpdf==1.7.2
+reportlab
 ollama==0.3.3
 fastapi==0.112.0
 uvicorn==0.30.6
 pydantic==2.8.2
+prometheus-client
 requests==2.32.3
 google-genai==0.3.0

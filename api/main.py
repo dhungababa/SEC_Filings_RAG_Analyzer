@@ -28,7 +28,8 @@ RAG_LATENCY_HISTOGRAM = Histogram("rag_query_latency_seconds", "Vector search la
 # Load model globally (FastAPI won't crash on Windows like Streamlit does)
 base_dir = os.path.dirname(os.path.abspath(__file__))
 model_path = os.path.join(base_dir, "../local_model").replace("\\", "/")
-embed_model = SentenceTransformer(model_path)
+embed_source = model_path if os.path.exists(model_path) else "sentence-transformers/all-MiniLM-L6-v2"
+embed_model = SentenceTransformer(model_path, local_files_only=True) if os.path.exists(model_path) else SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
 def get_safe_company_dir(company: str) -> str:
     """Sanitize company identifier to prevent Path Traversal (CWE-22) attacks."""

@@ -3,6 +3,9 @@ import json
 import pdfplumber
 import faiss
 import numpy as np
+
+os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
 from sentence_transformers import SentenceTransformer
 
 def chunk_text(page_num, company, text, chunk_size=300, overlap=50):
@@ -26,9 +29,13 @@ def build_faiss():
     raw_dir = os.path.join(base_dir, "../data/raw")
     index_dir = os.path.join(base_dir, "../index")
     
-    # Fix HuggingFace Windows path limit bug
-    os.environ["HF_HOME"] = r"C:\Users\devas\Desktop\finanace\hf_cache"
-    model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+    # Set portable HF cache & prefer local embeddings when available
+    os.environ["HF_HOME"] = os.path.abspath(os.path.join(base_dir, "../../hf_cache"))
+    local_model_dir = os.path.abspath(os.path.join(base_dir, "../local_model"))
+    if os.path.exists(local_model_dir):
+        model = SentenceTransformer(local_model_dir, local_files_only=True)
+    else:
+        model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
     
     for filename in os.listdir(raw_dir):
         if not filename.endswith(".pdf"): continue

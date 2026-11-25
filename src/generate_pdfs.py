@@ -37,18 +37,18 @@ def generate_detailed_annual_report(company_name, full_name, year, rev_curr, rev
     story.append(Spacer(1, 10))
 
     # Financial Statements Table
-    story.append(Paragraph("3. Audited Statutory Financial Statements (in ₹ Crore)", h2))
-    debt_str = f"₹ {debt_curr:,.0f}" if debt_curr > 0 else "₹ 0 (Net Cash Positive)"
-    prev_debt_str = f"₹ {int(debt_curr*1.05):,.0f}" if debt_curr > 0 else "₹ 0 (Net Cash)"
+    story.append(Paragraph("3. Audited Statutory Financial Statements (in INR Crore)", h2))
+    debt_str = f"INR {debt_curr:,.0f}" if debt_curr > 0 else "INR 0 (Net Cash Positive)"
+    prev_debt_str = f"INR {int(debt_curr*1.05):,.0f}" if debt_curr > 0 else "INR 0 (Net Cash)"
     debt_growth_str = f"{((debt_curr/(debt_curr*1.05))-1)*100:+.1f}%" if debt_curr > 0 else "0.0% (Zero Debt)"
     
     fin_data = [
         ["Statutory Line Item", f"FY {year-1}", f"FY {year}", "YoY Growth (%)", "Accounting Provenance"],
-        ["Gross Operating Revenue", f"₹ {rev_prev:,.0f}", f"₹ {rev_curr:,.0f}", f"{((rev_curr/rev_prev)-1)*100:+.1f}%", "Audited P&L Statement"],
-        ["Operating Expenses (OpEx)", f"₹ {int(rev_prev*0.72):,.0f}", f"₹ {int(rev_curr*0.71):,.0f}", f"{(((rev_curr*0.71)/(rev_prev*0.72))-1)*100:+.1f}%", "Schedule 22 Disclosures"],
-        ["Operating Cash Flow (CFO)", f"₹ {int(cfo_curr*0.88):,.0f}", f"₹ {cfo_curr:,.0f}", f"+13.6%", "Cash Flow Statement (Direct)"],
-        ["Consolidated Net Profit (PAT)", f"₹ {ni_prev:,.0f}", f"₹ {ni_curr:,.0f}", f"{((ni_curr/ni_prev)-1)*100:+.1f}%", "Profit After Tax"],
-        ["Total Assets (Balance Sheet)", f"₹ {int(assets_curr*0.92):,.0f}", f"₹ {assets_curr:,.0f}", f"+8.7%", "Consolidated Balance Sheet"],
+        ["Gross Operating Revenue", f"INR {rev_prev:,.0f}", f"INR {rev_curr:,.0f}", f"{((rev_curr/rev_prev)-1)*100:+.1f}%", "Audited P&L Statement"],
+        ["Operating Expenses (OpEx)", f"INR {int(rev_prev*0.72):,.0f}", f"INR {int(rev_curr*0.71):,.0f}", f"{(((rev_curr*0.71)/(rev_prev*0.72))-1)*100:+.1f}%", "Schedule 22 Disclosures"],
+        ["Operating Cash Flow (CFO)", f"INR {int(cfo_curr*0.88):,.0f}", f"INR {cfo_curr:,.0f}", f"+13.6%", "Cash Flow Statement (Direct)"],
+        ["Consolidated Net Profit (PAT)", f"INR {ni_prev:,.0f}", f"INR {ni_curr:,.0f}", f"{((ni_curr/ni_prev)-1)*100:+.1f}%", "Profit After Tax"],
+        ["Total Assets (Balance Sheet)", f"INR {int(assets_curr*0.92):,.0f}", f"INR {assets_curr:,.0f}", f"+8.7%", "Consolidated Balance Sheet"],
         ["Net Funded Debt / Cash Position", prev_debt_str, debt_str, debt_growth_str, "Treasury & Solvency Note"]
     ]
     t = Table(fin_data, colWidths=[160, 80, 80, 80, 130])
@@ -70,10 +70,11 @@ def generate_detailed_annual_report(company_name, full_name, year, rev_curr, rev
 
     # Segment Breakdown
     story.append(Paragraph("4. Business Segmental Contribution", h2))
+    cell_style = ParagraphStyle('Cell', parent=styles['Normal'], fontSize=8, leading=10, textColor=colors.HexColor('#1e293b'))
     seg_data = [["Segment Division", "Contribution Share", "Strategic Focus", "Margin Profile"]]
     for s in segments:
-        seg_data.append(s)
-    t_seg = Table(seg_data, colWidths=[150, 100, 160, 120])
+        seg_data.append([Paragraph(str(x), cell_style) for x in s])
+    t_seg = Table(seg_data, colWidths=[145, 75, 195, 115])
     t_seg.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,0), colors.HexColor('#334155')),
         ('TEXTCOLOR', (0,0), (-1,0), colors.whitesmoke),
@@ -131,7 +132,7 @@ if __name__ == "__main__":
             ["Reliance Retail Ventures", "26.2%", "Grocery, consumer electronics, fashion, omni-channel", "8.4% EBITDA Margin"],
             ["Oil & Gas Exploration", "4.6%", "KG D6 deepwater gas production expansion", "81.0% Operating Margin"]
         ],
-        mdna_text="Reliance achieved milestone gross turnover exceeding ₹9,01,000 Crore, driven by rapid consumer expansion in Jio and Retail alongside steady refining cash generation. Jio crossed 480 million subscribers with nationwide standalone 5G coverage. Retail added over 3,300 new stores, bringing total physical footprint to 18,700 locations. New Energy gigafactory complexes in Jamnagar progressed toward commissioning.",
+        mdna_text="Reliance achieved milestone gross turnover exceeding INR 9,01,000 Crore, driven by rapid consumer expansion in Jio and Retail alongside steady refining cash generation. Jio crossed 480 million subscribers with nationwide standalone 5G coverage. Retail added over 3,300 new stores, bringing total physical footprint to 18,700 locations. New Energy gigafactory complexes in Jamnagar progressed toward commissioning.",
         risks_text="Key statutory risk factors include: (a) Global crude oil refining margin volatility and geopolitical disruptions in crude transport corridors; (b) High capital expenditure commitments for New Energy gigafactories and 5G network densification; (c) Intense competitive dynamics in consumer retail and quick commerce; (d) Interest rate fluctuations impacting debt servicing for funded expansion liabilities."
     )
 
@@ -167,6 +168,6 @@ if __name__ == "__main__":
             ["Treasury & Capital Markets", "15.8%", "Government securities, statutory liquidity ratio (SLR)", "Variable Yield"],
             ["Digital Payments & Rural Banking", "8.0%", "UPI merchant acquiring, PayZapp, semi-urban branch hubs", "High CASA Profile"]
         ],
-        mdna_text="FY24 marked the landmark operational merger of HDFC Limited into HDFC Bank, creating an integrated financial institution with a consolidated balance sheet of ₹36.17 Lakh Crore. Gross advances grew 55% YoY, supported by our nationwide branch distribution of 8,735 locations. Net Interest Income expanded significantly, while asset quality remained among the highest in the banking sector with Gross NPA at 1.24%.",
+        mdna_text="FY24 marked the landmark operational merger of HDFC Limited into HDFC Bank, creating an integrated financial institution with a consolidated balance sheet of INR 36.17 Lakh Crore. Gross advances grew 55% YoY, supported by our nationwide branch distribution of 8,735 locations. Net Interest Income expanded significantly, while asset quality remained among the highest in the banking sector with Gross NPA at 1.24%.",
         risks_text="Core banking risk factors include: (a) Post-merger CASA ratio normalization and competitive deposit rate pricing; (b) Systemic liquidity tightening by the Reserve Bank of India (RBI); (c) Credit risk exposure across retail unsecured lending portfolios during high-inflation periods; (d) Operational resilience and high-volume switch availability during peak UPI transaction spikes."
     )

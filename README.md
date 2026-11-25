@@ -1,34 +1,31 @@
-# RAG-Based Annual Report Analyzer
+# SEC Filings Intelligence & Forensic RAG Engine
 
-## Problem
-Manually locating specific financial facts, risk disclosures, or segment performance figures in 300+ page corporate annual reports takes hours of reading. This project solves that by allowing users to instantly ask natural-language questions and receive mathematically verified, cited answers directly from the source documents.
+## Overview
+Hybrid financial Retrieval-Augmented Generation (RAG) microservice and accounting forensics dashboard combining **FastAPI**, **FAISS (`IndexFlatL2`)**, **Sentence-Transformers (`all-MiniLM-L6-v2`)**, live **SEC EDGAR API (`data.sec.gov`)** 10-K retrieval, and deterministic accounting distress models (**Beneish M-Score, Altman Z-Score, 5-Way DuPont ROE**).
 
-## Data
-This project indexes the official Annual Reports from:
-- **Reliance Industries**
-- **TCS (Tata Consultancy Services)**
-- **Infosys**
-- **HDFC Bank**
-*(All documents were downloaded directly from their official Investor Relations pages).*
+## Data Sources
+- **Live SEC EDGAR 10-K Client (`src/sec_edgar_client.py`):** Pulls real-time US-GAAP 10-K filings, Risk Factors, MD&A, and XBRL financial facts directly from `data.sec.gov`.
+- **Offline Benchmark Filings (`data/raw/`):** Pre-packaged structured financial disclosures for Reliance Industries, TCS, Infosys, and HDFC Bank (built via `src/generate_pdfs.py` & indexed in `index/` for instant zero-network testing).
 
-## Architecture (Microservice)
-1. **Data Ingestion**: PDF parsing using `pdfplumber` to extract narrative text and specifically isolate financial tables.
-2. **Vector Database**: Text chunks are embedded using `sentence-transformers/all-MiniLM-L6-v2` and stored in a **FAISS** vector database.
-3. **Backend API**: A `FastAPI` microservice safely hosts the PyTorch/FAISS embeddings, isolating heavy ML tasks.
-4. **Generation**: A `Streamlit` frontend queries the backend and uses **Local Llama 3** (via Ollama) or **Gemini 1.5 Flash** to generate answers with precise page-level citations.
+## Architecture
+1. **RAG Retrieval Microservice (`api/main.py` — FastAPI):**
+   - `POST /retrieve`: Embeds queries via `all-MiniLM-L6-v2` and executes semantic nearest-neighbor search across per-company FAISS indexes.
+   - `POST /ingest`: Overlapping chunk ingestion with **CWE-22 path traversal sanitization**.
+   - `GET /metrics` & `GET /health`: Prometheus query latency histograms and retrieval counters.
+2. **Quantitative Forensics (`src/forensic_models.py`):**
+   - **Beneish 8-Variable M-Score** (earnings manipulation detection, `-1.78` hurdle).
+   - **Altman Z-Score** (credit solvency & distress classification).
+   - **5-Factor DuPont ROE Decomposition** (tax burden, interest burden, operating margin, asset turnover, leverage).
+3. **LLM Synthesis & Grounding Checks (`src/generate.py`, `app/app.py`):**
+   - Queries **Ollama (`llama3`)** locally or **Google Gemini (`gemini-2.0-flash`)** with mandatory `(Company, p.N)` citation prompts and regex numeric grounding verification (`hallucination_check`) to flag any unverified figures.
 
-## Example Query
-**User:** What was the revenue of TCS?
-**AI:** According to the financial statements, the revenue for TCS was ₹2,25,458 crore (TCS, p.14).
-
-## Hallucination Handling
-To prevent the LLM from inventing fake financial numbers, the pipeline features a strict prompt instructing the model to reply "I could not find this in the provided documents" if the answer is missing. Additionally, an automated Regex-based **Hallucination Checker** audits every numerical figure in the AI's response against the retrieved source chunks. If a number doesn't exist in the source, the UI throws a red "Hallucination Risk" warning.
-
-## Live Demo
-*(Run locally via `python -m streamlit run app/app.py` or insert Streamlit Cloud link here)*
+## Running & Testing
+```bash
+pip install -r requirements.txt
+pytest tests/ -v
+uvicorn api.main:app --host 127.0.0.1 --port 9002
+streamlit run app/app.py
+```
 
 ## Tech Stack
-`FastAPI`, `Streamlit`, `pdfplumber`, `sentence-transformers`, `FAISS`, `Ollama` (Llama 3), `Google Gemini API`.
-
-## Honest Limitations
-This tool only knows the specific documents that were indexed in the FAISS database. It does not have live internet access or complete financial history for any company outside of the provided PDFs. Table extraction via PDF parsing is imperfect and complex multi-column nested tables may occasionally lose structural formatting.
+`Python`, `FastAPI`, `FAISS`, `Sentence-Transformers`, `Ollama (Llama 3)`, `Google Gemini API`, `SEC EDGAR API`, `pdfplumber`, `Plotly`, `Prometheus`, `Streamlit`, `Pytest`
