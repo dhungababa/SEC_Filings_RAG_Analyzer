@@ -22,7 +22,7 @@ def compute_beneish_m_score(financials: dict) -> dict:
     * TATA (Total Accruals to Total Assets)
 
     Formula:
-    M = -4.84 + 0.920*DSRI + 0.528*GMI + 0.404*AQI + 0.892*SGI + 0.115*DEPI - 0.172*SGAI + 4.037*TATA + 0.0327*LVGI
+    M = -4.84 + 0.920*DSRI + 0.528*GMI + 0.404*AQI + 0.892*SGI + 0.115*DEPI - 0.172*SGAI + 4.679*TATA - 0.327*LVGI
 
     Threshold:
     M > -1.78 indicates High probability of earnings manipulation.
