@@ -36,9 +36,9 @@ def get_safe_company_dir(company: str) -> str:
     Strict allowlist: only alphanumeric, underscore, hyphen, 1-64 chars.
     Rejects "." bypass where clean_name equals "." resolving to index_root itself.
     """
-    clean_name = re.sub(r'[^a-zA-Z0-9_\-]', '', company).strip()
-    if not clean_name or not re.match(r'^[A-Za-z0-9_-]{1,64}$', clean_name):
-        raise HTTPException(status_code=400, detail="Invalid company identifier: use only letters, digits, _ or -")
+    clean_name = (company or "").strip()
+    if not clean_name or '..' in clean_name or '/' in clean_name or '\\' in clean_name or not re.match(r'^[A-Za-z0-9 _-]{1,64}$', clean_name):
+        raise HTTPException(status_code=400, detail="Invalid company identifier: use only letters, digits, spaces, _ or -")
     import pathlib as _pl
     index_root = _pl.Path(os.path.abspath(os.path.join(base_dir, "../index")))
     target_dir = _pl.Path(os.path.abspath(os.path.join(str(index_root), clean_name)))
